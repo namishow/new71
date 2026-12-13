@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本史探究 小テスト：55年体制の崩壊と昭和・平成の文化（プリントNo.71）</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'M PLUS Rounded 1c', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #172554 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col justify-between min-h-screen p-3 md:p-6">
+
+    <!-- Header -->
+    <header class="max-w-3xl mx-auto w-full text-center my-3">
+        <div class="inline-flex items-center gap-1.5 bg-amber-300 text-slate-950 text-xs font-extrabold px-3 py-1 rounded-full mb-2 shadow">
+            <i class="fa-solid fa-landmark"></i> 高校日本史探究 最後の授業プリントNo.71 完全網羅
+        </div>
+        <h1 class="text-2xl md:text-3xl font-extrabold text-white tracking-wide flex items-center justify-center gap-2">
+            <span>55年体制の崩壊と昭和・平成の文化クイズ</span>
+        </h1>
+        <p class="text-blue-100 text-xs md:text-sm mt-1">ドル危機・石油危機・プラザ合意とバブル経済・冷戦終結・中曽根〜高市早苗内閣・55年体制崩壊・現代の課題・戦時下〜戦後の昭和・平成文化＆ノーベル賞まで完全攻略！</p>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-2xl mx-auto w-full flex-grow flex items-center justify-center">
+
+        <!-- START SCREEN -->
+        <div id="start-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center transition-all duration-300">
+            <div class="text-5xl text-blue-800 mb-3 flex justify-center gap-3">
+                <i class="fa-solid fa-chart-line"></i><i class="fa-solid fa-award"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-2">55年体制の崩壊と昭和・平成の文化 全28問クイズ</h2>
+            <p class="text-gray-600 text-xs md:text-sm mb-5 leading-relaxed">
+                最後の授業プリントNo.71（全3ページ）の全範囲（ドル危機・スミソニアン協定・変動相場制・第1次/第2次石油危機・プラザ合意とバブル経済・冷戦終結・中曽根内閣〜細川非自民連立政権による55年体制崩壊〜村山〜高市早苗内閣までの歴代首相・少子高齢化と現代の課題・戦時下の文化・戦後占領期〜高度成長期の文化・日本のノーベル賞受賞者・戦後の文学作品）を徹底網羅した4択小テストです！
+            </p>
+
+            <div class="bg-blue-50/90 rounded-2xl p-4 mb-6 text-left border border-blue-200">
+                <h3 class="font-bold text-blue-950 text-xs md:text-sm mb-2 flex items-center gap-1.5">
+                    <i class="fa-solid fa-star text-blue-700"></i> このクイズの特徴
+                </h3>
+                <ul class="text-xs text-blue-950 space-y-1.5">
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> Web Audio APIによるBGM・正解／不正解効果音付き（消音切替可）</li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> <b>出題順・正解の選択肢番号（1〜4番）は毎回完全ランダムシャッフル！</b></li>
+                    <li><i class="fa-solid fa-check text-green-600 mr-1"></i> 試験後に復習できる「プリント71要点まとめ」カード付き</li>
+                </ul>
+            </div>
+
+            <button onclick="startQuiz()" class="pulse-animation w-full bg-gradient-to-r from-blue-900 to-slate-900 hover:from-blue-800 hover:to-slate-800 text-white font-black text-lg py-3.5 px-8 rounded-2xl shadow-lg hover:shadow-blue-500/40 transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i> テストを開始する！
+            </button>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-screen" class="glass-card rounded-3xl p-5 md:p-7 shadow-2xl w-full hidden transition-all duration-300">
+            <!-- Progress & Stats -->
+            <div class="flex justify-between items-center mb-3 pb-3 border-b border-gray-200">
+                <div class="flex items-center gap-2">
+                    <span id="question-number" class="bg-blue-800 text-white text-xs font-bold px-3 py-1 rounded-full">Q.1 / 28</span>
+                    <span id="combo-badge" class="hidden bg-amber-500 text-slate-950 text-xs font-bold px-2 py-0.5 rounded-full animate-bounce">
+                        <i class="fa-solid fa-fire"></i> <span id="combo-count">0</span> コンボ!
+                    </span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="sound-toggle-btn" onclick="toggleSound()" title="効果音・BGMオン/オフ" class="text-gray-500 hover:text-blue-800 text-sm px-2 py-1 rounded-lg bg-gray-100">
+                        <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <div class="text-sm font-bold text-gray-600">
+                        スコア: <span id="current-score" class="text-blue-800 font-black text-lg">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="w-full bg-gray-200 rounded-full h-2 mb-5 overflow-hidden">
+                <div id="progress-bar" class="bg-blue-700 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+
+            <!-- Question Text -->
+            <div class="mb-5">
+                <span id="question-category" class="text-xs font-bold text-blue-800 tracking-wider uppercase">55年体制の崩壊と昭和・平成の文化 (No.71)</span>
+                <h3 id="question-text" class="text-base md:text-lg font-bold text-gray-800 mt-1 leading-snug whitespace-pre-line">
+                    問題文がここに入ります。
+                </h3>
+            </div>
+
+            <!-- Options -->
+            <div id="options-container" class="space-y-2.5 mb-5">
+                <!-- Option buttons generated by JS -->
+            </div>
+
+            <!-- Feedback Area (Explanation) -->
+            <div id="explanation-card" class="hidden bg-slate-900 text-white rounded-2xl p-4 mb-4 border border-slate-700">
+                <div class="flex items-center gap-2 mb-1">
+                    <span id="result-icon" class="text-xl"></span>
+                    <h4 id="result-text" class="font-extrabold text-sm md:text-base">正解！</h4>
+                </div>
+                <p id="explanation-text" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    解説文がここに入ります。
+                </p>
+            </div>
+
+            <!-- Next Button -->
+            <button id="next-btn" onclick="nextQuestion()" class="hidden w-full bg-slate-950 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl shadow transition-all flex items-center justify-center gap-2">
+                次へ進む <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="result-screen" class="glass-card rounded-3xl p-6 md:p-8 shadow-2xl w-full text-center hidden transition-all duration-300">
+            <div id="result-badge" class="inline-block p-4 rounded-full bg-amber-100 text-amber-700 text-4xl mb-3 shadow-inner">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h2 class="text-2xl font-black text-gray-800 mb-1">テスト結果</h2>
+            <p id="result-rank" class="text-xs md:text-sm font-bold text-blue-800 mb-4">ランク判定中...</p>
+
+            <div class="bg-blue-50/90 rounded-2xl p-5 mb-5 border border-blue-200">
+                <div class="text-xs text-blue-900 font-bold uppercase tracking-wider mb-1">最終スコア</div>
+                <div class="text-4xl md:text-5xl font-black text-slate-950 mb-1">
+                    <span id="final-score">0</span> <span class="text-base font-normal text-blue-900">/ 100 点</span>
+                </div>
+                <p id="correct-count-text" class="text-xs text-blue-950">28問中 0問 正解</p>
+            </div>
+
+            <div id="result-comment" class="bg-white p-4 rounded-xl border border-gray-200 text-xs md:text-sm text-gray-700 mb-5 text-left leading-relaxed">
+                コメント
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="startQuiz()" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-rotate-right"></i> もう一度挑戦
+                </button>
+                <button onclick="toggleMnemonicsModal()" class="flex-1 bg-blue-800 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl shadow transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-lightbulb"></i> プリント69要点まとめ
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-3xl mx-auto w-full text-center mt-4 text-blue-100/80 text-xs">
+        高校日本史探究 授業プリントNo.71「55年体制の崩壊と昭和・平成の文化」対応クイズアプリ
+    </footer>
+
+    <!-- Mnemonics Modal (暗記ポイント) -->
+    <div id="mnemonics-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button onclick="toggleMnemonicsModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-black text-gray-800 mb-1 flex items-center gap-2">
+                <i class="fa-solid fa-key text-blue-800"></i> 55年体制の崩壊と昭和・平成の文化（No.71）要点まとめ
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">高度経済成長の終焉〜歴代内閣・冷戦終結〜昭和・平成の文化まで一気に総復習しよう！</p>
+
+            <div class="space-y-2.5 text-xs text-gray-700">
+                <div class="p-3 bg-blue-50 rounded-xl border border-blue-200">
+                    <span class="font-bold text-blue-950 block mb-1">📉 1. 高度経済成長の終焉とバブル経済・冷戦終結</span>
+                    <ul class="list-disc list-inside space-y-1 text-blue-950">
+                        <li><b>ドル危機（1971）</b>：ニクソン米大統領「新経済政策」（金・ドル交換停止）→スミソニアン協定（1ドル＝308円へ円切り上げ）→1973年2月<b>円の変動相場制移行</b>。</li>
+                        <li><b>第1次石油危機（1973）</b>：第4次中東戦争とOPECの石油供給制限→「<b>狂乱物価</b>」と1974年戦後初の<b>マイナス成長</b>→省エネ・技術革新で<b>低成長・安定成長時代</b>へ。</li>
+                        <li><b>プラザ合意（1985.9）とバブル経済</b>：日米貿易摩擦のなかG5がドル高是正で合意→急激な円高不況→金融緩和政策（低金利）で土地・株価が異常高騰（<b>バブル経済</b>）→1990年不動産融資総量規制などを機に<b>バブル崩壊</b>（平成不況）。</li>
+                        <li><b>冷戦の終結</b>：1987年INF全廃条約→1989年東欧革命・<b>ベルリンの壁崩壊</b>→1990年東西ドイツ統一→1991年ソ連共産党崩壊・<b>ソ連解体</b>。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-amber-50 rounded-xl border border-amber-200">
+                    <span class="font-bold text-amber-950 block mb-1">🏛️ 2. 55年体制の崩壊と歴代内閣の流れ（1982〜2025年）</span>
+                    <ul class="list-disc list-inside space-y-1 text-amber-950">
+                        <li><b>中曽根康弘内閣（1982.11〜）</b>：「戦後政治の総決算」、三公社民営化（電電→NTT・専売→JT・国鉄→JR）、臨時教育審議会（1984）、防衛費GNP1%枠突破。</li>
+                        <li><b>竹下登（1987.11〜）→宇野宗佑（1989.6〜）→海部俊樹（1989.8〜）→宮沢喜一（1991.11〜）</b>：消費税3%導入・平成改元・リクルート事件（竹下）→参院選与野党逆転（宇野）→湾岸戦争90億ドル支援・自衛隊掃海部隊派遣（海部）→バブル崩壊・PKO協力法成立とカンボジア派遣（1992）・内閣不信任可決と自民過半数割れ（宮沢）。</li>
+                        <li><b>55年体制の崩壊（1993.8）</b>：<b>細川護熙内閣</b>（日本新党など非自民・非共産8党派連立、38年ぶり政権交代、小選挙区比例代表並立制導入）→<b>羽田孜内閣</b>（少数与党）→<b>村山富市内閣</b>（1994.6・自社さ連立政権）。</li>
+                        <li><b>その後の内閣</b>：橋本龍太郎（アイヌ文化振興法・平成不況）→小渕恵三（新ガイドライン関連法・国旗国歌法）→森喜朗（九州・沖縄サミット）→小泉純一郎（テロ対策特措法・郵政民営化）→安倍晋三（第1次・教育基本法改正）→福田康夫→麻生太郎→<b>鳩山由紀夫（2009・民主党政権交代）</b>→野田佳彦→安倍晋三（第2次〜）→菅義偉→岸田文雄→石破茂→<b>高市早苗（2025.10〜）</b>。</li>
+                    </ul>
+                </div>
+                <div class="p-3 bg-slate-100 rounded-xl border border-slate-300">
+                    <span class="font-bold text-slate-900 block mb-1">📚 3. 昭和・平成の文化とノーベル賞・現代の課題</span>
+                    <ul class="list-disc list-inside space-y-1 text-slate-900">
+                        <li><b>戦時下の文化</b>：転向文学・プロレタリア文学衰退、伝統回帰（雑誌『日本浪漫派』・島崎藤村『夜明け前』・谷崎潤一郎『細雪』）、戦争文学（火野葦平『麦と兵隊』、石川達三『生きている兵隊』は発禁）。</li>
+                        <li><b>戦後占領期〜高度成長期</b>：登呂遺跡発掘（1947〜52）、丸山真男（政治学）・大塚久雄（経済史学）・川島武宜（法社会学）、日本学術会議（1949）、<b>文化財保護法（1950・法隆寺金堂壁画焼損が契機）</b>、黒澤明『羅生門』・溝口健二『西鶴一代女』、「リンゴの唄」・美空ひばり、テレビ放送開始（1953）・カラー放送（1960）、手塚治虫『鉄腕アトム』、松本清張（社会派推理）・司馬遼太郎（歴史小説）、1964東京五輪・1970大阪万博・2021東京五輪。</li>
+                        <li><b>日本のノーベル賞（1949〜2002）</b>：1949湯川秀樹（物理・日本初）・1965朝永振一郎（物理）・1968川端康成（文学）・1973江崎玲於奈（物理）・1974佐藤栄作（平和）・1981福井謙一（化学）・1987利根川進（医学生理学）・1994大江健三郎（文学）・2000白川英樹（化学）・2001野依良治（化学）・2002小柴昌俊（物理）＆田中耕一（化学）。</li>
+                    </ul>
+                </div>
+            </div>
+
+            <button onclick="toggleMnemonicsModal()" class="w-full mt-5 bg-slate-900 text-white font-bold py-2.5 rounded-xl text-sm">
+                閉じる
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Sound & Quiz Logic -->
+    <script>
+        // ==========================================
+        // Master Quiz Data (28 Questions - Sheet No.71)
+        // ==========================================
+        const rawQuizData = [
+            {
+                category: "1. ドル危機・スミソニアン協定・変動相場制（1971〜1973年） (No.71)",
+                question: "1971（昭和46）年8月の「ドル危機（ニクソン＝ショック）」から1973年の円の変動相場制移行までの経緯として、正しいものはどれか？",
+                correctAnswer: "アメリカのニクソン大統領が金とドルの交換停止を含む「新経済政策」を発表したため、1971年12月のスミソニアン協定で円が1ドル＝360円から308円へと切り上げられ、さらに1973年2月には円の変動相場制へ移行した。",
+                dummyAnswers: [
+                    "ニクソン米大統領が金本位制の復活を宣言したため、スミソニアン協定で1ドル＝500円へと円安に固定された。",
+                    "1971年のスミソニアン協定で日本は円を廃止し、アメリカドルを国内通貨として採用した。",
+                    "1973年に変動相場制から1ドル＝360円の固定相場制へと復帰し、高度経済成長が再開した。"
+                ],
+                explanation: "戦後のIMF体制（1ドル＝360円の固定相場制）は、1971年8月のニクソン米大統領の「新経済政策」（金・ドル交換停止）で揺らぎ、1971年12月「スミソニアン協定」（1ドル＝308円）を経て、1973年2月に「変動相場制」へ完全移行しました！"
+            },
+            {
+                category: "2. 第1次石油危機と戦後初のマイナス成長（1973〜1974年） (No.71)",
+                question: "1973（昭和48）年10月の第4次中東戦争を契機に起こった「第1次石油危機（オイル＝ショック）」と、その後の日本経済の変化（プリントNo.71のグラフ・表）として正しいものはどれか？",
+                correctAnswer: "OPECによる原油価格の大幅引上げと石油供給制限により、田中角栄内閣の「日本列島改造論」によるインフレと重なって「狂乱物価」が発生し、1974（昭和49）年度の経済成長率は戦後初のマイナス成長を記録して高度経済成長が終焉した。",
+                dummyAnswers: [
+                    "原油価格が急落したため日本国内で激しいデフレが起こり、鉱工業生産指数は過去最高を記録した。",
+                    "第1次石油危機によって高度経済成長が始まり、神武景気・岩戸景気へとつながった。",
+                    "1974年度も実質経済成長率10%以上の高成長を維持し、石油危機の影響は全くなかった。"
+                ],
+                explanation: "プリントNo.71の成長率グラフと不況比較表の通り、1973年10月の第1次石油危機で鉱工業生産は−20.2%、在庫率は＋78.1%と激変し、1974年度に戦後初のマイナス成長を記録。以後、省エネやハイテク産業への転換を進め「低成長・安定成長時代」へと移りました！"
+            },
+            {
+                category: "3. プラザ合意とバブル経済・平成不況（1985〜1990年代） (No.71)",
+                question: "プリントNo.71の「対米ドル円相場グラフ」および「経済成長率グラフ」から読み取れる、1985年のプラザ合意から1990年代初頭までの日本経済の流れとして正しいものはどれか？",
+                correctAnswer: "日米貿易摩擦を背景に1985年9月のG5（先進5ヵ国蔵相・中央銀行総裁会議）でドル高是正をめざす「プラザ合意」が結ばれると、急激な円高（1ドル240円台→120円台）が進み、「円高不況」対策として実施された金融緩和政策（低金利）によって土地や株価が異常高騰する「バブル経済」が発生し、1990年の不動産融資総量規制などを機にバブルが崩壊した。",
+                dummyAnswers: [
+                    "1985年のプラザ合意によって1ドル＝360円の円安に戻ったため、輸出が急増してバブル経済が永久に続いた。",
+                    "プラザ合意後に政府が極端な金融引き締め（高金利政策）を行ったため、地価が暴落してバブル経済が発生した。",
+                    "1990年の不動産融資総量規制によってバブル経済が再び過熱し、日経平均株価が10万円を超えた。"
+                ],
+                explanation: "プラザ合意（1985.9）→急激な円高（円高不況）→日銀の超低金利・金融緩和政策→余剰資金が土地・株式へ流入して「バブル経済」発生→1990年3月の「不動産融資総量規制」や公定歩合引上げによる「バブル崩壊（平成不況）」という因果関係は頻出です！"
+            },
+            {
+                category: "4. 冷戦の終結と激動する世界（1987〜1991年） (No.71)",
+                question: "1980年代後半から1991年にかけて進行した「冷戦の終結」に関する出来事として、誤っているものはどれか？",
+                correctAnswer: "1989年にベルリンの壁が新たに建設され、東西ドイツの分断が固定化された。",
+                dummyAnswers: [
+                    "1987年に米ソ首脳会談（レーガンとゴルバチョフ）で中距離核戦力（INF）全廃条約が締結された。",
+                    "1989年に東欧諸国が相次いで社会主義圏から離脱（東欧革命）し、同年11月にベルリンの壁が崩壊、1990年10月に東西ドイツの統一が実現した。",
+                    "1991年にソ連共産党の崩壊に続いてソ連邦が解体し、冷戦が名実ともに終結した。"
+                ],
+                explanation: "1989年11月に「ベルリンの壁崩壊」が起こり、翌1990年10月に東西ドイツが統一、1991年12月にソ連が解体しました（壁が建設されたのは1961年です）！"
+            },
+            {
+                category: "5. 中曽根康弘内閣の「戦後政治の総決算」（1982〜1987年） (No.71)",
+                question: "1982年11月に発足した中曽根康弘内閣が「戦後政治の総決算」を掲げて実施した政策・出来事として、誤っているものはどれか？",
+                correctAnswer: "消費税（税率3%）の導入を実施し、教育基本法の全面改正を成立させた。",
+                dummyAnswers: [
+                    "電電公社（NTT）・専売公社（JT）・国鉄（JR）の三公社を分割・民営化した。",
+                    "教育改革を審議する臨時教育審議会（臨教審）を1984年に設置した。",
+                    "対アメリカ貿易黒字の巨額化による日米貿易摩擦に直面する一方、防衛費のGNP（国民総生産）1%枠を突破させた。"
+                ],
+                explanation: "中曽根康弘内閣は「三公社の民営化（NTT・JT・JR）」「臨時教育審議会（1984）」「防衛費GNP1%枠突破」などで知られます。消費税3%導入は「竹下登内閣」（1989年）、教育基本法改正は「第1次安倍晋三内閣」（2006年）です！"
+            },
+            {
+                category: "6. 竹下登内閣と昭和から平成への改元（1987〜1989年） (No.71)",
+                question: "1987年11月に成立した竹下登内閣のもとでの出来事として、誤っているものはどれか？",
+                correctAnswer: "参議院選挙で自民党が敗北して与野党逆転を招いたため、湾岸戦争の多国籍軍へ90億ドルの資金協力を決定した。",
+                dummyAnswers: [
+                    "シャウプ税制改革以来の大型税制改革として、1989年4月から税率3%の消費税を実施した。",
+                    "1989年1月7日に昭和天皇が崩御し、元号法に基づき翌1月8日から「平成」に改元された。",
+                    "未公開株譲渡をめぐる「リクルート事件」（1988年発覚）により内閣支持率が急落し、退陣に追い込まれた。"
+                ],
+                explanation: "竹下登内閣は「消費税3%実施（1989.4）」「昭和天皇崩御と平成改元（1989.1）」「リクルート事件（1988）による退陣」を押さえましょう！参院選での与野党逆転は後継の宇野宗佑内閣（1989.7）、湾岸戦争支援は海部俊樹内閣です。"
+            },
+            {
+                category: "7. 宇野宗佑・海部俊樹・宮沢喜一内閣の動向（1989〜1993年） (No.71)",
+                question: "1989年から1993年にかけての宇野宗佑・海部俊樹・宮沢喜一の各内閣に関する記述として、正しいものはどれか？",
+                correctAnswer: "宇野宗佑内閣は1989年の参議院選挙で自民党が敗北して与野党逆転（ねじれ国会）となり退陣し、続く海部俊樹内閣は湾岸戦争（1991）で90億ドルの追加資金協力と停戦後の自衛隊掃海部隊のペルシャ湾派遣を実施、宮沢喜一内閣は1992年にPKO協力法を成立させて自衛隊をカンボジアへ派遣した。",
+                dummyAnswers: [
+                    "海部俊樹内閣がPKO協力法を廃止して自衛隊を解散させ、宮沢喜一内閣が消費税を10%へ引き上げた。",
+                    "宇野宗佑内閣が湾岸戦争に自衛隊の戦闘部隊を派兵し、宮沢喜一内閣がソ連と軍事同盟を結んだ。",
+                    "宮沢喜一内閣は1993年の衆議院選挙で自民党が単独過半数を大幅に上回り、55年体制を復活させた。"
+                ],
+                explanation: "1989年宇野内閣（参院与野党逆転）→1989〜91年海部内閣（湾岸戦争90億ドル支援・掃海部隊派遣・ソ連崩壊）→1991〜93年宮沢内閣（バブル崩壊・PKO協力法成立とカンボジア派遣・1993年不信任可決と自民単独過半数割れ）の流れは超重要です！"
+            },
+            {
+                category: "8. 55年体制の崩壊と細川護熙連立内閣の成立（1993年） (No.71)",
+                question: "1955（昭和30）年から約38年間続いた「55年体制」が1993（平成5）年8月に崩壊した経緯として、正しいものはどれか？",
+                correctAnswer: "政治改革をめぐる対立から宮沢喜一内閣不信任決議が可決されて衆議院が解散・総選挙となり、新生党や新党さきがけなどの離党もあって自民党が単独過半数を割り込み、日本新党の細川護熙を首相とする非自民・非共産連立内閣が38年ぶりに誕生して小選挙区比例代表並立制を導入した。",
+                dummyAnswers: [
+                    "日本社会党が単独で衆議院の3分の2の議席を獲得し、村山富市を首相とする社会党単独内閣を組織した。",
+                    "自由民主党と日本共産党が連立政権を組み、中選挙区制を復活させた。",
+                    "新進党が1993年8月に細川護熙を首相として単独過半数を獲得し、消費税を廃止した。"
+                ],
+                explanation: "1993年8月、日本新党（細川護熙）・新生党（羽田孜）・新党さきがけ（武村正義）・日本社会党・公明党・民社党・社民連などによる「細川護熙連立内閣」が成立し、1955年以来38年間続いた自民党単独政権（55年体制）が崩壊しました！"
+            },
+            {
+                category: "9. 羽田孜内閣から村山富市「自社さ連立内閣」へ（1994年） (No.71)",
+                question: "細川護熙内閣退陣後の1994（平成6）年の政局と連立政権の組み替えについて述べた文として、正しいものはどれか？",
+                correctAnswer: "1994年4月に発足した羽田孜内閣は社会党の連立離脱により少数与党内閣となって約2ヶ月で総辞職し、同年6月には日本社会党委員長の村山富市を首相とする「社会党・自民党・新党さきがけ」の3党連立内閣（自社さ連立政権）が成立した。",
+                dummyAnswers: [
+                    "羽田孜内閣は5年間の長期安定政権を築き、1999年に自民党単独政権へ政権を譲った。",
+                    "村山富市内閣は日本共産党と新進党の2党連立内閣であり、自衛隊の違憲判決を出した。",
+                    "1994年6月に自民党が単独過半数を回復し、橋本龍太郎単独内閣が成立した。"
+                ],
+                explanation: "55年体制下で長年対立してきた「自民党」と「社会党」が新党さきがけとともに手を組み、社会党の村山富市が首相に就任（1994.6）したことは大きな衝撃を与え、社会党は自衛隊合憲・日米安保堅持へと基本政策を転換しました！"
+            },
+            {
+                category: "10. 橋本龍太郎〜小泉純一郎内閣の政策（1996〜2006年） (No.71)",
+                question: "1996年から2006年までの橋本龍太郎・小渕恵三・森喜朗・小泉純一郎の各内閣と主な政策・出来事の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "小泉純一郎内閣 ― 教育基本法改正・新ガイドライン関連法成立・九州沖縄サミット開催",
+                dummyAnswers: [
+                    "橋本龍太郎内閣（1996.1〜） ― アイヌ文化振興法制定・消費税率5%への引上げ・平成不況の深刻化（1997アジア通貨危機・金融危機）",
+                    "小渕恵三内閣（1998.7〜） ― 日米防衛協力のための指針（新ガイドライン）関連法成立・国旗及び国歌に関する法律（国旗・国歌法）成立",
+                    "小泉純一郎内閣（2001.4〜） ― テロ対策特別措置法成立・郵政民営化法成立"
+                ],
+                explanation: "教育基本法改正は第1次安倍晋三内閣（2006）、新ガイドライン関連法・国旗国歌法は小渕恵三内閣（1999）、九州・沖縄サミットは森喜朗内閣（2000）の出来事です！小泉内閣（2001〜2006）は「テロ対策特措法・イラク特措法・郵政民営化」を押さえましょう！"
+            },
+            {
+                category: "11. 2006〜2025年の歴代内閣と政権交代（プリントNo.71） (No.71)",
+                question: "プリントNo.71に記載された2006年以降の歴代内閣の流れに関する記述として、誤っているものはどれか？",
+                correctAnswer: "2009年9月に発足した鳩山由紀夫内閣は、自由民主党・公明党・日本共産党の3党連立内閣であった。",
+                dummyAnswers: [
+                    "第1次安倍晋三内閣（2006.9〜）で教育基本法が改正され、その後の福田康夫内閣・麻生太郎内閣を経て、2009年の衆議院選挙で自民党が大敗した。",
+                    "2009年9月に民主党の鳩山由紀夫を首相とする「民主党・社会民主党（2010.5連立離脱）・国民新党」の連立内閣が成立し、続く野田佳彦内閣（2011.8〜）ののち、2012年12月に第2次安倍晋三内閣が発足して自民党が政権に復帰した。",
+                    "第2次安倍晋三内閣以降の首相は、菅義偉（2020.9〜）→岸田文雄（2021.10〜）→石破茂（2024.11〜）→高市早苗（2025.10〜）と続いている。"
+                ],
+                explanation: "2009年の政権交代で誕生した鳩山由紀夫内閣は「民主党・社会民主党・国民新党」の連立内閣（いわゆる民社国連立政権）で、沖縄・普天間基地移設問題をめぐり2010年5月に社民党が連立を離脱しました！"
+            },
+            {
+                category: "12. 戦後日本の政党変遷系統図（1955〜1996年） (No.71)",
+                question: "プリントNo.71の「55年体制以降の政党変遷図」に関する説明として、正しいものはどれか？",
+                correctAnswer: "1960年に日本社会党から西尾末広らが離党して民主社会党（のち民社党）を結成し、1964年には創価学会を母体とする公明党（委員長：原島宏治）が結成され、1976年にはロッキード事件を機に河野洋平らが自民党を離党して新自由クラブを結成した。",
+                dummyAnswers: [
+                    "1960年に自由民主党から河野洋平らが離党して公明党を結成した。",
+                    "1993年に武村正義が新生党を結成し、羽田孜が新党さきがけを結成し、細川護熙が社会民主党を結成した。",
+                    "1994年に村山富市が新進党を結成し、海部俊樹が社会民主党を結成した。"
+                ],
+                explanation: "系統図の政党と初代指導者の組み合わせは超重要です！1960民主社会党（西尾末広）・1964公明党（原島宏治）・1976新自由クラブ（河野洋平）・1978社会民主連合（田英夫）・1992日本新党（細川護熙）・1993新生党（羽田孜）＆新党さきがけ（武村正義）・1994新進党（海部俊樹）・1996社会民主党（村山富市）！"
+            },
+            {
+                category: "13. 現代の課題と少子高齢化データ（プリントNo.71） (No.71)",
+                question: "プリントNo.71の「3 現代の課題」および「65歳以上1人を支える20歳〜64歳人口の推移図」から読み取れる内容として、正しいものはどれか？",
+                correctAnswer: "現代日本は「人口の減少・少子高齢化社会」「地球の温暖化と生態系の破壊」「エネルギー問題」「情報化社会」などの課題に直面しており、65歳以上高齢者1人を支える20〜64歳の現役世代人口は、1965年の9.1人から2012年には2.4人へ減少し、2025年には1.2人（いわゆる肩車型）にまで減少すると示されている。",
+                dummyAnswers: [
+                    "65歳以上1人を支える20〜64歳人口は、1965年の1.2人から2025年には9.1人へと大幅に増加した。",
+                    "2025年には日本の総人口が2億人を突破し、年少人口が全体の50%を超えた。",
+                    "地球温暖化とエネルギー問題は1970年代にすべて解決し、現代の課題ではなくなった。"
+                ],
+                explanation: "図解の通り、1965年（胴上げ型：9.1人で1人）→2012年（騎馬戦型：2.4人で1人）→2025年（肩車型：1.2人で1人）へと急速に少子高齢化・人口減少が進行している点がポイントです！"
+            },
+            {
+                category: "14. 戦時下の文化：転向文学・伝統回帰・戦争文学 (No.71)",
+                question: "日中戦争から太平洋戦争にかけての「戦時下の文化」に関する記述として、誤っているものはどれか？",
+                correctAnswer: "石川達三が南京攻略戦の兵士の実態を描いた小説『生きている兵隊』は、軍部から絶賛されてベストセラーとなり国家賞を受賞した。",
+                dummyAnswers: [
+                    "治安維持法によるマルクス主義・社会主義運動への弾圧によって多くの作家が思想を放棄（転向）し、「転向文学」が生まれるとともにプロレタリア文学は衰退した。",
+                    "西洋文化を排撃し日本古来の伝統文化を尊重・回帰する風潮が強まり、保田與重郎らの雑誌『日本浪漫派』が創刊され、島崎藤村『夜明け前』や谷崎潤一郎『細雪』（戦時中は掲載禁止）が執筆された。",
+                    "日中戦争期には従軍作家による「戦争文学」が登場し、火野葦平の『麦と兵隊』などが広く読まれた。"
+                ],
+                explanation: "火野葦平の『麦と兵隊』は許可されて大ヒットしましたが、石川達三の『生きている兵隊』（1938年『中央公論』掲載）は戦場の残虐さをリアルに描いたため即日「発売禁止（発禁）」処分を受けました！"
+            },
+            {
+                category: "15. 戦後占領期の文化・学問の新展開（1945〜1952年） (No.71)",
+                question: "敗戦後の占領期における文化・学問の新展開に関する組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "社会科学の新展開 ― 湯川秀樹（政治学）・丸山真男（物理学）・大塚久雄（法社会学）",
+                dummyAnswers: [
+                    "歴史学の新展開 ― 皇国史観から解放され、科学的歴史学が発展するとともに静岡県で登呂遺跡の発掘調査（1947〜1952）が行われた。",
+                    "社会科学の新展開 ― 丸山真男（政治学）・大塚久雄（経済史学）・川島武宜（法社会学）らが戦後民主主義の理論的支柱となった。",
+                    "自然科学の成果 ― 1949年に中間子論を提唱した物理学者の湯川秀樹が日本人初のノーベル賞（物理学賞）を受賞した。"
+                ],
+                explanation: "占領期の社会科学御三家は「丸山真男（政治学）・大塚久雄（経済史学）・川島武宜（法社会学）」、自然科学で1949年日本初のノーベル賞は「湯川秀樹（物理学賞）」です！"
+            },
+            {
+                category: "16. 戦後の文化行政：日本学術会議と文化財保護法（1949〜1950年） (No.71)",
+                question: "1949（昭和24）年に起きたある文化財の焼損事件を直接の契機として、翌1950（昭和25）年に制定された法律と、そのきっかけとなった出来事の組み合わせはどれか？",
+                correctAnswer: "法律：文化財保護法（1950年制定） ／ 契機：法隆寺金堂壁画の焼損（1949年1月26日・現在の文化財防火デー）",
+                dummyAnswers: [
+                    "法律：国立公園法（1931年制定） ／ 契機：金閣寺の放火焼失（1950年）",
+                    "法律：国家総動員法（1938年制定） ／ 契機：関東大震災（1923年）",
+                    "法律：アイヌ文化振興法（1997年制定） ／ 契機：登呂遺跡の発見（1943年）"
+                ],
+                explanation: "1949年1月26日の「法隆寺金堂壁画焼損」を機に、従来の国宝保存法・史蹟名勝天然紀念物保存法などを統合した「文化財保護法」（1950年）が制定されました（なお1949年には科学者の代表機関である「日本学術会議」も発足しています）！"
+            },
+            {
+                category: "17. 戦後の芸術・芸能：映画・戦後文学・歌謡曲 (No.71)",
+                question: "戦後占領期から1950年代にかけての芸術・芸能に関する記述として、誤っているものはどれか？",
+                correctAnswer: "黒澤明監督の映画『西鶴一代女』がヴェネツィア国際映画祭でグランプリ（金獅子賞）を受賞し、溝口健二監督が『羅生門』を制作した。",
+                dummyAnswers: [
+                    "戦後文学（第一次戦後派や無頼派など）では野間宏・太宰治・三島由紀夫らが活躍した。",
+                    "黒澤明監督の『羅生門』（1950年公開・1951年ヴェネツィア国際映画祭金獅子賞）や溝口健二監督の『西鶴一代女』（1952年）など日本映画が国際的に高く評価された。",
+                    "歌謡曲では戦後初のヒット曲「リンゴの唄」（並木路子・霧島登）や、戦後歌謡界の女王と呼ばれた美空ひばりが大衆に親しまれた。"
+                ],
+                explanation: "監督と作品の組み合わせは「黒澤明＝『羅生門』」「溝口健二＝『西鶴一代女』」です！逆にしないよう注意しましょう！"
+            },
+            {
+                category: "18. 独立〜高度経済成長期のマスメディア・文学・国際イベント (No.71)",
+                question: "1952年の主権回復から高度経済成長期にかけての文化・社会現象に関する記述として、誤っているものはどれか？",
+                correctAnswer: "日本のテレビ本放送は1964年の東京オリンピック開催と同時に初めて開始された。",
+                dummyAnswers: [
+                    "1953年にNHKと日本テレビでテレビ本放送が開始され、1960年にはカラーテレビ本放送が始まり、少年向け漫画雑誌や手塚治虫『鉄腕アトム』（1952〜1968）が大人気となった。",
+                    "純文学では三島由紀夫・大江健三郎・高橋和巳が活躍し、中間小説では社会派推理小説の松本清張や歴史小説の司馬遼太郎が多くの読者を獲得した。",
+                    "1964年にアジア初のオリンピックとなる第18回東京大会（91ヵ国参加）が開催され、1970年には大阪で日本万国博覧会（大阪万博）、2021年には第32回東京オリンピックが開催された。"
+                ],
+                explanation: "テレビ本放送開始は「1953年」、カラーテレビ放送開始は「1960年」、第18回東京オリンピック開催は「1964年」です！"
+            },
+            {
+                category: "19. 日本のノーベル賞受賞者（1949〜1974年） (No.71)",
+                question: "プリントNo.71の「日本のノーベル賞受賞者一覧」のうち、1949年から1974年までに受賞した人物と受賞分野の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "1968年：大江健三郎（文学賞） ／ 1974年：田中角栄（平和賞）",
+                dummyAnswers: [
+                    "1949年：湯川秀樹（物理学賞） ／ 1965年：朝永振一郎（物理学賞）",
+                    "1968年：川端康成（文学賞） ／ 1973年：江崎玲於奈（物理学賞）",
+                    "1974年：佐藤栄作（平和賞・非核三原則の提唱などによる）"
+                ],
+                explanation: "1968年文学賞は「川端康成」（『雪国』『伊豆の踊子』）、1974年平和賞は「佐藤栄作」です！大江健三郎の文学賞受賞は「1994年」です！"
+            },
+            {
+                category: "20. 日本のノーベル賞受賞者（1981〜2002年） (No.71)",
+                question: "プリントNo.71の「日本のノーベル賞受賞者一覧」のうち、1981年から2002年までに受賞した人物と受賞分野の組み合わせとして、正しいものはどれか？",
+                correctAnswer: "1981年：福井謙一（化学賞） ／ 1987年：利根川進（医学・生理学賞） ／ 1994年：大江健三郎（文学賞） ／ 2000年：白川英樹（化学賞） ／ 2001年：野依良治（化学賞） ／ 2002年：小柴昌俊（物理学賞）＆田中耕一（化学賞）",
+                dummyAnswers: [
+                    "1981年：利根川進（物理学賞） ／ 1987年：福井謙一（文学賞） ／ 1994年：川端康成（平和賞）",
+                    "2000年：小柴昌俊（化学賞） ／ 2001年：田中耕一（物理学賞） ／ 2002年：白川英樹（医学・生理学賞）",
+                    "1987年：大江健三郎（化学賞） ／ 1994年：野依良治（文学賞） ／ 2002年：湯川秀樹（平和賞）"
+                ],
+                explanation: "1981福井謙一（化学）・1987利根川進（医学生理学・日本人初）・1994大江健三郎（文学）・2000白川英樹（化学）・2001野依良治（化学）・2002小柴昌俊（物理）＆田中耕一（化学）の年号と分野をセットで完璧に覚えましょう！"
+            },
+            {
+                category: "21. 戦後の文学作品と作者（1946〜1949年） (No.71)",
+                question: "プリントNo.71の「戦後の文学作品」一覧のうち、1946〜1949年に発表された作品と作者の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "『斜陽』（1947） ― 坂口安吾 ／ 『白痴』（1946） ― 太宰治",
+                dummyAnswers: [
+                    "『白痴』（1946） ― 坂口安吾 ／ 『斜陽』（1947） ― 太宰治",
+                    "『俘虜記』（1948） ― 大岡昇平 ／ 『細雪』（1948） ― 谷崎潤一郎",
+                    "『仮面の告白』（1949） ― 三島由紀夫"
+                ],
+                explanation: "無頼派を代表する2人の代表作は『白痴』（1946）＝坂口安吾、『斜陽』（1947）＝太宰治です！『俘虜記』＝大岡昇平、『細雪』＝谷崎潤一郎、『仮面の告白』＝三島由紀夫も必ず押さえましょう！"
+            },
+            {
+                category: "22. 戦後の文学作品と作者（1951〜1958年） (No.71)",
+                question: "プリントNo.71の「戦後の文学作品」一覧のうち、1951〜1958年に発表された作品と作者の組み合わせとして、誤っているものはどれか？",
+                correctAnswer: "『太陽の季節』（1955） ― 松本清張 ／ 『点と線』（1958） ― 石原慎太郎",
+                dummyAnswers: [
+                    "『原爆詩集』（1951） ― 峠三吉 ／ 『真空地帯』（1952） ― 野間宏",
+                    "『太陽の季節』（1955） ― 石原慎太郎（第34回芥川賞受賞・太陽族ブーム）",
+                    "『天平の甍』（1957） ― 井上靖 ／ 『点と線』（1958） ― 松本清張（社会派推理小説）"
+                ],
+                explanation: "『太陽の季節』（1955）＝石原慎太郎、『点と線』（1958）＝松本清張です！また原爆体験を詠んだ『原爆詩集』（1951）＝峠三吉、軍隊の内務班を描いた『真空地帯』（1952）＝野間宏、鑑真の渡日を描いた歴史小説『天平の甍』（1957）＝井上靖も頻出です！"
+            },
+            {
+                category: "23. 戦後経済史の好況・不況とグラフ指標（1947〜2011年） (No.71)",
+                question: "プリントNo.71の「戦後日本の実質経済成長率グラフ（1947〜2011年）」に記載された好景気・出来事の年代順として、正しいものはどれか？",
+                correctAnswer: "①神武景気（1955〜57） → ②岩戸景気（1958〜61） → ③オリンピック景気（1962〜64） → ④いざなぎ景気（1965〜70） → ⑤列島改造ブーム（1972〜73） → ⑥バブル経済（1986〜91） → ⑦リーマン＝ショック（2008.9）",
+                dummyAnswers: [
+                    "①いざなぎ景気 → ②神武景気 → ③バブル経済 → ④岩戸景気 → ⑤オリンピック景気",
+                    "①岩戸景気 → ②オリンピック景気 → ③神武景気 → ④列島改造ブーム → ⑤いざなぎ景気",
+                    "①バブル経済 → ②いざなぎ景気 → ③神武景気 → ④リーマン＝ショック → ⑤岩戸景気"
+                ],
+                explanation: "戦後日本経済の好景気4連続「神武（じんむ）→岩戸（いわと）→オリンピック→いざなぎ」と、その後の「列島改造ブーム→石油危機→バブル経済→2008年リーマン＝ショック」の順番は正誤問題・整序問題で必出です！"
+            },
+            {
+                category: "24. 赤字国債の初発行と消費税率の推移（1966〜1997年） (No.71)",
+                question: "プリントNo.71のグラフに記載されている戦後財政の転換点（赤字国債の初発行・消費税導入・消費税率引上げ）の年と内閣の組み合わせとして、正しいものはどれか？",
+                correctAnswer: "戦後初の赤字国債発行：1966（昭和41）年（佐藤栄作内閣・昭和40年不況対策） ／ 消費税3%導入：1989（平成元）年4月（竹下登内閣） ／ 消費税3%→5%引上げ：1997（平成9）年4月（橋本龍太郎内閣）",
+                dummyAnswers: [
+                    "戦後初の赤字国債発行：1955年（鳩山一郎内閣） ／ 消費税3%導入：1982年（中曽根康弘内閣） ／ 消費税5%引上げ：2001年（小泉純一郎内閣）",
+                    "戦後初の赤字国債発行：1989年（宇野宗佑内閣） ／ 消費税3%導入：1993年（細川護熙内閣） ／ 消費税5%引上げ：2009年（鳩山由紀夫内閣）",
+                    "戦後初の赤字国債発行：1973年（田中角栄内閣） ／ 消費税3%導入：1985年（中曽根康弘内閣） ／ 消費税5%引上げ：1994年（村山富市内閣）"
+                ],
+                explanation: "1965年（昭和40年）不況の対策として1966年に戦後初の赤字国債が発行され、以後1989年4月の消費税3%導入（竹下内閣）、1997年4月の消費税5%引上げ（橋本内閣）へと続きました！"
+            },
+            {
+                category: "25. 国際政治・自衛隊海外派遣と法整備（1990〜2001年） (No.71)",
+                question: "冷戦終結後の日本の国際貢献・安全保障政策に関する法整備と内閣の組み合わせとして、正しいものはどれか？",
+                correctAnswer: "PKO（国連平和維持活動）協力法成立・カンボジア派遣（1992）：宮沢喜一内閣 ／ 新ガイドライン関連法成立（1999）：小渕恵三内閣 ／ テロ対策特別措置法成立（2001）：小泉純一郎内閣",
+                dummyAnswers: [
+                    "PKO協力法成立（1992）：中曽根康弘内閣 ／ 新ガイドライン関連法（1999）：細川護熙内閣 ／ テロ対策特別措置法（2001）：村山富市内閣",
+                    "PKO協力法成立（1992）：竹下登内閣 ／ 新ガイドライン関連法（1999）：橋本龍太郎内閣 ／ テロ対策特別措置法（2001）：森喜朗内閣",
+                    "PKO協力法成立（1992）：海部俊樹内閣 ／ 新ガイドライン関連法（1999）：宇野宗佑内閣 ／ テロ対策特別措置法（2001）：福田康夫内閣"
+                ],
+                explanation: "1991年海部内閣（掃海部隊派遣）→1992年宮沢内閣（PKO協力法・カンボジア派遣）→1999年小渕内閣（新ガイドライン関連法）→2001年小泉内閣（テロ対策特別措置法・アメリカ同時多発テロ事件後）の流れを整理しましょう！"
+            },
+            {
+                category: "26. 1990年代後半の政治・社会と内閣（1996〜2000年） (No.71)",
+                question: "1996〜2000年の橋本龍太郎・小渕恵三・森喜朗の各内閣に関する記述として、誤っているものはどれか？",
+                correctAnswer: "森喜朗内閣が1997年にアイヌ文化振興法を制定し、1998年に長野オリンピックを開催した。",
+                dummyAnswers: [
+                    "橋本龍太郎内閣はアイヌ文化振興法を制定（1997）したが、消費税引上げやアジア通貨危機（1997.7）などが重なって平成不況が深刻化し、1998年の参議院選挙で自民党が敗北して退陣した。",
+                    "小渕恵三内閣は1999年に国旗・国歌法（日の丸を国旗、君が代を国歌と法制化）を成立させた。",
+                    "森喜朗内閣は2000年7月に第26回主要国首脳会議（九州・沖縄サミット）を開催した。"
+                ],
+                explanation: "アイヌ文化振興法（1997）と平成不況・1998年参院選敗北は「橋本龍太郎内閣」、国旗・国歌法（1999）は「小渕恵三内閣」、九州・沖縄サミット（2000）は「森喜朗内閣」です！"
+            },
+            {
+                category: "27. 戦後の文学作品と時代の対応（1946〜1958年） (No.71)",
+                question: "プリントNo.71の「戦後の文学作品」から、発表年代の古い順に並べたものとして正しいものはどれか？",
+                correctAnswer: "①坂口安吾『白痴』（1946） → ②太宰治『斜陽』（1947） → ③三島由紀夫『仮面の告白』（1949） → ④石原慎太郎『太陽の季節』（1955） → ⑤松本清張『点と線』（1958）",
+                dummyAnswers: [
+                    "①松本清張『点と線』 → ②石原慎太郎『太陽の季節』 → ③太宰治『斜陽』 → ④坂口安吾『白痴』 → ⑤三島由紀夫『仮面の告白』",
+                    "①三島由紀夫『仮面の告白』 → ②太宰治『斜陽』 → ③坂口安吾『白痴』 → ④松本清張『点と線』 → ⑤石原慎太郎『太陽の季節』",
+                    "①太宰治『斜陽』 → ②石原慎太郎『太陽の季節』 → ③坂口安吾『白痴』 → ④三島由紀夫『仮面の告白』 → ⑤松本清張『点と線』"
+                ],
+                explanation: "1946『白痴』（坂口安吾）→1947『斜陽』（太宰治）→1948『俘虜記』（大岡昇平）・『細雪』（谷崎潤一郎）→1949『仮面の告白』（三島由紀夫）→1951『原爆詩集』（峠三吉）→1952『真空地帯』（野間宏）→1955『太陽の季節』（石原慎太郎）→1957『天平の甍』（井上靖）→1958『点と線』（松本清張）の年代順です！"
+            },
+            {
+                category: "28. 最後の授業プリントNo.71 総合まとめ (No.71)",
+                question: "1970年代の高度経済成長の終焉から現代までの日本史（プリントNo.71）の全体像として、最も適切なものはどれか？",
+                correctAnswer: "ドル危機と第1次石油危機（1973）を経て日本経済は安定成長へ移行し、プラザ合意（1985）後のバブル経済とその崩壊を経験した。政治面では1993年の細川護熙連立内閣成立で38年間の55年体制が崩壊して連立政権の時代に入り、少子高齢化・環境・エネルギー・情報化などの現代的課題と向き合っている。",
+                dummyAnswers: [
+                    "1973年の第1次石油危機以降も1ドル＝360円の固定相場制が維持され、1993年に自由民主党の単独一党支配体制が新たに始まった。",
+                    "1985年のプラザ合意によって日本のバブル経済が崩壊し、中曽根康弘内閣が国鉄や電電公社をすべて国営化した。",
+                    "1950年に法隆寺金堂壁画の焼損を機に日本学術会議が廃止され、戦後の文学作品やノーベル賞受賞者はすべて2000年代以降に集中している。"
+                ],
+                explanation: "高校日本史探究の最後の授業プリントNo.71全28問、完走おめでとうございます！大学入学共通テストや定期考査でも戦後史・現代史・文化史は合否を分ける最重要分野ですので、ぜひ繰り返し挑戦して完璧に仕上げてください！"
+            }
+        ];
+
+        // State variables
+        let quizData = [];
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let correctNum = 0;
+        let combo = 0;
+        let isAnswered = false;
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const mnemonicsModal = document.getElementById('mnemonics-modal');
+
+        // Fisher-Yates Shuffle Utility
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Initialize and randomize quiz questions & options
+        function prepareQuizData() {
+            const shuffledQuestions = shuffleArray(rawQuizData);
+            
+            quizData = shuffledQuestions.map(q => {
+                const allOptions = [q.correctAnswer, ...q.dummyAnswers];
+                const shuffledOptions = shuffleArray(allOptions);
+                const correctIndex = shuffledOptions.indexOf(q.correctAnswer);
+
+                return {
+                    category: q.category,
+                    question: q.question,
+                    options: shuffledOptions,
+                    answer: correctIndex,
+                    explanation: q.explanation
+                };
+            });
+        }
+
+        function startQuiz() {
+            sound.init();
+            sound.startBGM();
+            prepareQuizData();
+
+            currentQuestionIdx = 0;
+            score = 0;
+            correctNum = 0;
+            combo = 0;
+            isAnswered = false;
+
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+
+            updateScoreDisplay();
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            isAnswered = false;
+            const q = quizData[currentQuestionIdx];
+
+            // Progress bar
+            const progressPct = ((currentQuestionIdx + 1) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPct}%`;
+            document.getElementById('question-number').textContent = `Q.${currentQuestionIdx + 1} / ${quizData.length}`;
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-text').textContent = q.question;
+
+            // Reset explanation & next button
+            document.getElementById('explanation-card').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            // Generate shuffled option buttons
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3.5 md:p-4 rounded-2xl border-2 border-gray-200 bg-white hover:bg-blue-50 hover:border-blue-300 transition-all flex items-center justify-between group shadow-sm';
+                btn.onclick = () => checkAnswer(idx);
+
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-blue-100 text-blue-800 group-hover:bg-blue-800 group-hover:text-white font-bold text-xs flex items-center justify-center shrink-0 transition-colors">
+                            ${idx + 1}
+                        </span>
+                        <span class="text-xs md:text-sm font-bold text-gray-800 leading-snug">${optText}</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-300 group-hover:text-blue-800 transition-colors ml-2 shrink-0"></i>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = quizData[currentQuestionIdx];
+            const isCorrect = (selectedIndex === q.answer);
+            const buttons = document.getElementById('options-container').querySelectorAll('button');
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-blue-50', 'hover:border-blue-300');
+
+                if (idx === q.answer) {
+                    btn.classList.add('bg-green-100', 'border-green-500', 'text-green-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-green-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-check"></i>';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('bg-red-100', 'border-red-400', 'text-red-900');
+                    const badge = btn.querySelector('span');
+                    badge.className = 'w-7 h-7 rounded-full bg-red-500 text-white font-bold text-xs flex items-center justify-center shrink-0';
+                    badge.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+                }
+            });
+
+            const explanationCard = document.getElementById('explanation-card');
+            const resultIcon = document.getElementById('result-icon');
+            const resultText = document.getElementById('result-text');
+            const explanationText = document.getElementById('explanation-text');
+
+            if (isCorrect) {
+                sound.playCorrect();
+                score += 100 / quizData.length;
+                correctNum++;
+                combo++;
+
+                resultIcon.className = 'fa-solid fa-circle-check text-green-400 text-xl';
+                resultText.textContent = '正解！素晴らしい！';
+                resultText.className = 'font-extrabold text-sm md:text-base text-green-300';
+            } else {
+                sound.playWrong();
+                combo = 0;
+
+                resultIcon.className = 'fa-solid fa-circle-xmark text-red-400 text-xl';
+                resultText.textContent = `不正解... 正解は「${q.options[q.answer]}」`;
+                resultText.className = 'font-extrabold text-sm md:text-base text-red-300';
+            }
+
+            explanationText.textContent = q.explanation;
+            explanationCard.classList.remove('hidden');
+
+            updateScoreDisplay();
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        function updateScoreDisplay() {
+            document.getElementById('current-score').textContent = Math.round(score);
+            const comboBadge = document.getElementById('combo-badge');
+            if (combo > 1) {
+                document.getElementById('combo-count').textContent = combo;
+                comboBadge.classList.remove('hidden');
+            } else {
+                comboBadge.classList.add('hidden');
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            sound.playFinish();
+            quizScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const finalScoreVal = Math.round(score);
+            document.getElementById('final-score').textContent = finalScoreVal;
+            document.getElementById('correct-count-text').textContent = `${quizData.length}問中 ${correctNum}問 正解`;
+
+            const rankEl = document.getElementById('result-rank');
+            const commentEl = document.getElementById('result-comment');
+            const badgeEl = document.getElementById('result-badge');
+
+            if (finalScoreVal === 100) {
+                rankEl.textContent = '🏆 SSSランク：日本史探究 全プリント完全制覇！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-amber-100 text-amber-600 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-crown"></i>';
+                commentEl.innerHTML = 'パーフェクト達成！ドル危機・石油危機・プラザ合意とバブル経済から、55年体制の崩壊・中曽根〜高市早苗内閣・昭和・平成の文化＆ノーベル賞まで最後の授業プリントNo.71を完全にマスターしました！';
+            } else if (finalScoreVal >= 80) {
+                rankEl.textContent = '🥇 Sランク：合格点達成！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-blue-100 text-blue-700 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-award"></i>';
+                commentEl.innerHTML = '素晴らしい成績です！戦後経済史・現代政治史・昭和平成文化史の重要ポイントがしっかり定着しています！';
+            } else if (finalScoreVal >= 60) {
+                rankEl.textContent = '🥈 Aランク：あと一歩！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-sky-100 text-sky-600 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-medal"></i>';
+                commentEl.innerHTML = '基本はバッチリです！下の「プリント71要点まとめ」ボタンから、歴代内閣の政策や戦後の文学作品・ノーベル賞受賞年を再確認しましょう！';
+            } else {
+                rankEl.textContent = '🥉 Bランク：復習しよう！';
+                badgeEl.className = 'inline-block p-4 rounded-full bg-slate-100 text-slate-500 text-4xl mb-3 shadow-inner';
+                badgeEl.innerHTML = '<i class="fa-solid fa-book-open"></i>';
+                commentEl.innerHTML = 'まずは下の「プリント71要点まとめ」を開いて、①高度経済成長の終焉とバブル、②55年体制の崩壊と歴代内閣、③昭和・平成の文化の3つの柱をチェックしよう！';
+            }
+        }
+
+        function toggleMnemonicsModal() {
+            mnemonicsModal.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
